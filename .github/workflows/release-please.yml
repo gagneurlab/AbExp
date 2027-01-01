@@ -27,7 +27,7 @@ jobs:
     steps:
       # reads release-please-config.json and .release-please-manifest.json
       - id: release
-        uses: googleapis/release-please-action@45996ed1f6d02564a971a2fa1b5860e934307cf7 # v5.0.0
+        uses: googleapis/release-please-action@27f1e904f8f8f51ba798e71484ab92895a74d0dc # v5.0.4
       # The release of the workflow (path ".") is only a tag and a GitHub release, without a build.
       - id: packages
         env:
@@ -54,7 +54,7 @@ jobs:
           ref: ${{ env.TAG }}
           persist-credentials: false
       # reads the uv version from required-version
-      - uses: astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2 # v10.3.3
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
         with:
           version-file: pyproject.toml
       - run: uv build "$PACKAGE_PATH" --out-dir dist
